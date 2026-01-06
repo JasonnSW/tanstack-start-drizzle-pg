@@ -1,21 +1,17 @@
-'use client'
-
-import { Button } from '@/shared/components/ui/button'
-import { usePosts, useCreatePost } from '../queries'
+import { usePosts } from '../queries'
+import { PostItem } from './post-item'
 
 export function PostList() {
-  const { data } = usePosts()
-  const { mutate: create } = useCreatePost()
+  const { data, isLoading } = usePosts()
+
+  if (isLoading)
+    return <p className="text-sm text-muted-foreground">Loading...</p>
 
   return (
-    <div>
-      <Button onClick={() => create('Hello')}>Add Post</Button>
-
-      <ul>
-        {data?.map((p) => (
-          <li key={p.id}>{p.title}</li>
-        ))}
-      </ul>
-    </div>
+    <ul className="space-y-2">
+      {data?.map((post) => (
+        <PostItem key={post.id} post={post} />
+      ))}
+    </ul>
   )
 }
